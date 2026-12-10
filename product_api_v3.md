@@ -126,6 +126,7 @@ Subsequent request:
       },
       "guarantee": "24 months warranty",
       "short_desc": "With face detection sensor",
+      "torob_pay_eligible": true,
       "date_added": "2024-11-22T01:15:12+03:30",
       "date_updated": "2024-11-29T20:15:12+03:30"
     }
@@ -159,6 +160,7 @@ Subsequent request:
 | `date_updated`     | string         | Optional | ISO 8601 timestamp with timezone (required if implementing `date_updated_desc` sort) |
 | `seller_name`      | string         | Optional | Seller name (marketplaces only) |
 | `seller_city`      | string         | Optional | Seller city (marketplaces only) |
+| `torob_pay_eligible` | boolean/null | Optional | Whether TorobPay may be shown on this product. TorobPay is shown only if the shop has TorobPay and this is `true`; `false`, `null` or a missing field means it is not shown. Must be a JSON boolean: `"true"` or `1` makes the product invalid. |
 
 ### 2.5. Error Response Format
 
@@ -334,4 +336,5 @@ class Product:
     date_updated: Optional[str]  # timezone-aware ISO 8601
     seller_name: Optional[str]
     seller_city: Optional[str]
+    torob_pay_eligible: Optional[bool]
 ```
